@@ -1,0 +1,65 @@
+run:
+  timeout: 5m
+
+linters:
+  enable:
+    - errcheck        # Check for unchecked errors
+    - gosimple        # Simplify code
+    - govet           # Vet examines Go source code
+    - ineffassign     # Detect ineffectual assignments
+    - staticcheck     # Staticcheck is a go vet on steroids
+    - unused          # Check for unused constants, variables, functions
+    - gofmt           # Check formatting
+    - goimports       # Check import formatting
+    - misspell        # Check for misspelled words
+    - revive          # Fast, configurable, extensible linter
+    - gosec           # Security checker
+    - gocritic        # Highly extensible Go linter
+    - unconvert       # Remove unnecessary type conversions
+    - unparam         # Check for unused function parameters
+    - prealloc        # Find slice declarations with non-zero initial length
+    - copyloopvar     # Check for pointers to enclosing loop variables (replaces exportloopref)
+
+linters-settings:
+  errcheck:
+    check-type-assertions: true
+    check-blank: true
+
+  govet:
+    enable-all: true
+
+  revive:
+    rules:
+      - name: exported
+        arguments:
+          - "checkPrivateReceivers"
+          - "sayRepetitiveInsteadOfStutters"
+
+  gosec:
+    excludes:
+      - G404  # Use of weak random number generator (we're doing crypto, this is intentional)
+
+  gocritic:
+    enabled-tags:
+      - diagnostic
+      - style
+      - performance
+      - experimental
+      - opinionated
+
+issues:
+  exclude-use-default: false
+  max-issues-per-linter: 0
+  max-same-issues: 0
+
+  exclude-rules:
+    # Exclude some linters from running on tests files
+    - path: _test\.go
+      linters:
+        - gosec
+        - unparam
+
+    # Exclude example files from documentation checks
+    - path: _example_test\.go
+      linters:
+        - revive

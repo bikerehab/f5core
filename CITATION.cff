@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "F5 Core: Core Primitives for F5 Steganography"
+authors:
+  - family-names: "0verkilll"
+    email: security@example.com
+version: 1.0.0
+date-released: 2026-06-29
+url: "https://github.com/0verkilll/f5core"
+repository-code: "https://github.com/0verkilll/f5core"
+license: MIT
+keywords:
+  - f5-steganography
+  - steganography
+  - jpeg
+  - dct-coefficients
+  - dezigzag
+  - go
+  - golang
+abstract: "Core primitives for F5 steganography including de-zigzag table and constants for JPEG DCT coefficient handling."

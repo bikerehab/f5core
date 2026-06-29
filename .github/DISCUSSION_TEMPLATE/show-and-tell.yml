@@ -1,0 +1,26 @@
+labels: ["show-and-tell"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share how you're using this project! We'd love to see what you're building.
+  - type: textarea
+    id: project
+    attributes:
+      label: What are you building?
+      description: Tell us about your project
+      placeholder: Describe your project
+    validations:
+      required: true
+  - type: textarea
+    id: usage
+    attributes:
+      label: How are you using this library?
+      description: Explain your use case
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Project link (optional)
+      description: Share a link to your project if it's public

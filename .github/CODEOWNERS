@@ -1,0 +1,11 @@
+# Code owners are automatically requested for review when someone opens a pull request.
+# https://docs.github.com/articles/about-code-owners
+
+# Default owner for everything
+* @0verkilll
+
+# CI/CD workflows and configs
+/.github/ @0verkilll
+
+# Documentation
+*.md @0verkilll
